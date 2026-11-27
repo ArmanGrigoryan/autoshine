@@ -1,0 +1,39 @@
+{
+  "meta": { "homeTitle": "AutoShine Demo Detailing – car care packages with instant estimates", "homeDesc": "Demo car detailing website: wash, full detail and protection packages with a transparent price estimate by vehicle size. Request your date online.", "packagesTitle": "Detailing packages and prices", "packagesDesc": "Compare our wash, detail and protection packages and add-ons. Prices depend on vehicle size.", "bookTitle": "Get an estimate and book", "bookDesc": "Choose your vehicle size, package and add-ons, see the estimate and request a date.", "galleryTitle": "Before and after gallery", "galleryDesc": "Illustrated before and after examples of our detailing work (demo illustrations).", "faqTitle": "Frequently asked questions", "faqDesc": "Answers about estimates, timing, preparation and cancellations." },
+  "nav": { "home": "Home", "packages": "Packages", "gallery": "Gallery", "faq": "FAQ", "book": "Get an estimate", "manage": "Track my car", "admin": "Staff login", "language": "Language" },
+  "demoBanner": "Demo website – fictional business and demo data. Prices are illustrative estimates only; no real bookings are made.",
+  "home": { "eyebrow": "Demo car care studio", "title": "Your car, back to showroom shine.", "lead": "Choose your vehicle size, a package and add-ons. See a clear estimate straight away, then request your date.", "cta": "Get my estimate", "seePackages": "See packages", "step1": "Pick your vehicle", "step1d": "Small car, sedan, SUV or van: the size sets the multiplier.", "step2": "Choose a package", "step2d": "From a quick wash to full protection, with optional add-ons.", "step3": "Request a date", "step3d": "We confirm capacity on the server, so a full day is never double-sold.", "hoursTitle": "Opening hours", "hours": "Monday – Saturday: 08:30 – 17:30. Closed on Sundays.", "locationTitle": "Find us", "location": "Address and phone are placeholders in this demo." },
+  "packages": { "title": "Detailing packages", "from": "From", "minutes": "min", "addOnsTitle": "Add-ons", "vehiclesTitle": "Vehicle size multipliers", "multiplier": "price x", "estimateNote": "Estimates only. The final price is confirmed after inspection.", "book": "Choose this package", "extra": "extra" },
+  "gallery": { "title": "Before and after", "lead": "Demo illustrations, not real customer cars.", "before": "Before", "after": "After", "item1": "Faded paint, then deep gloss", "item2": "Stained seats, then a fresh interior", "item3": "Cloudy headlights, then clear lenses" },
+  "faq": { "title": "Frequently asked questions", "items": [
+    { "q": "Is the price I see final?", "a": "No. It is a transparent estimate based on package, vehicle size and add-ons. We confirm the final price after inspecting the car." },
+    { "q": "How long does a job take?", "a": "The estimate shows the expected working time. Larger vehicles and add-ons take longer." },
+    { "q": "How do I choose a date?", "a": "Pick a preferred day. Each day has limited capacity, and full or closed days cannot be booked." },
+    { "q": "Can I cancel?", "a": "Yes, free of charge with your private link until we check the car in." },
+    { "q": "Do you store my registration plate?", "a": "No. You may add a short description such as \"black SUV\". We do not collect plates." }
+  ] },
+  "book": {
+    "title": "Get an estimate and book", "step1": "Vehicle size", "step2": "Package", "step3": "Add-ons (optional)", "step4": "Preferred date", "step5": "Your details",
+    "estimate": "Estimated price", "duration": "Estimated working time", "disclaimer": "Estimate only. The final price is confirmed after inspection.", "calculating": "Calculating…",
+    "pickDate": "Choose a date", "spots": "{n} spots left", "full": "This day is full. Please choose another date.", "closed": "We are closed on this day.", "checking": "Checking availability…",
+    "name": "Full name", "email": "Email", "phone": "Phone (optional)", "vehicleLabel": "Vehicle description (optional, e.g. black SUV)", "notes": "Notes (optional)", "submit": "Request this date", "submitting": "Sending…",
+    "privacy": "We only use your details to manage this demo booking. Demo data is reset regularly.",
+    "errors": { "name": "Please enter your name (at least 2 characters).", "email": "Please enter a valid email address.", "full": "Sorry, that day just filled up. Please choose another date.", "closed": "We are closed on that day.", "past": "That date is in the past.", "generic": "Something went wrong. Please try again.", "choose": "Please choose a date first." }
+  },
+  "confirm": { "title": "Booking received", "thanks": "Thank you, {name}! Your detailing is booked.", "keep": "Keep this private link to follow progress or cancel:", "ref": "Reference", "cancelBtn": "Cancel booking", "cancelling": "Cancelling…", "sure": "Cancel this booking?", "yes": "Yes, cancel", "no": "Keep it", "notFound": "Booking not found.", "cancelled": "This booking has been cancelled.", "cancelNote": "Cancelling is possible until the car is checked in.", "emailNote": "Demo: no email is sent. Save this page's link.", "progress": "Progress", "vehicle": "Vehicle", "package": "Package", "addons": "Add-ons", "date": "Date", "estimate": "Estimated price", "status": { "BOOKED": "Booked", "CHECKED_IN": "Checked in", "IN_PROGRESS": "In progress", "QUALITY_CHECK": "Quality check", "COMPLETED": "Completed", "CANCELLED": "Cancelled" } },
+  "manage": { "title": "Track my car", "lead": "Paste your private booking link or code.", "code": "Booking code", "go": "Open booking" },
+  "footer": { "demo": "AutoShine is a portfolio demo. All businesses, people and prices are fictional.", "privacy": "Privacy notice (placeholder)" },
+  "login": { "title": "Staff login", "email": "Email", "password": "Password", "submit": "Sign in", "demoHint": "Demo accounts: owner@autoshine.demo or staff@autoshine.demo, password demo1234", "invalid": "Wrong email or password." },
+  "admin": {
+    "nav": { "dashboard": "Dashboard", "jobs": "Jobs", "packages": "Packages", "customers": "Customers", "settings": "Capacity", "activity": "Activity", "signOut": "Sign out" },
+    "dashboard": { "title": "Dashboard", "today": "Jobs today", "queue": "Work queue", "upcoming": "Upcoming (7 days)", "sales": "Estimated sales (demo data)", "popular": "Package popularity", "none": "Nothing yet." },
+    "jobs": { "title": "Jobs", "search": "Search name or email", "all": "All statuses", "customer": "Customer", "vehicle": "Vehicle", "package": "Package", "date": "Date", "status": "Status", "price": "Estimate", "actions": "Actions", "advance": "Move to", "cancel": "Cancel", "empty": "No jobs match." },
+    "packages": { "title": "Packages", "name": "Name", "price": "Base price (EUR)", "duration": "Base duration (min)", "active": "Active", "save": "Save", "addOns": "Add-ons", "extraMin": "Extra minutes", "vehicles": "Vehicle size multipliers", "multiplier": "Multiplier (1.00 = same price)" },
+    "customers": { "title": "Customers", "jobs": "Jobs", "empty": "No customers yet." },
+    "settings": { "title": "Daily capacity", "capacity": "Jobs per day", "closed": "Closed on", "save": "Save", "saved": "Saved" },
+    "activity": { "title": "Activity history", "empty": "No activity yet." },
+    "forbidden": "You do not have access to this page."
+  },
+  "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  "errors": { "notFound": "Page not found", "notFoundText": "That page does not exist.", "home": "Back to home", "error": "Something went wrong", "retry": "Try again" }
+}

@@ -2,14 +2,14 @@
 
 /* AutoShine identity: warm charcoal, brass and cream, serif display type. */
 :root {
-  --bg: #f5efe4;
-  --surface: #fffaf1;
-  --ink: #1b1613;
-  --muted: #6b5f55;
-  --line: #ddd0bd;
-  --brass: #8a5d12;
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --ink: #0e1a2b;
+  --muted: #4d5f73;
+  --line: #cfdbe4;
+  --brass: #0b6f8f;
   --brass-ink: #ffffff;
-  --charcoal: #1b1613;
+  --charcoal: #0e1a2b;
   --danger: #a3261c;
   --ok: #2f6b3a;
 }

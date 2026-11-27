@@ -6,15 +6,16 @@ import { LangSwitcher } from "./LangSwitcher";
 export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const links = [
     { href: `/${lang}`, label: dict.nav.home },
-    { href: `/${lang}/services`, label: dict.nav.services },
-    { href: `/${lang}/team`, label: dict.nav.team },
+    { href: `/${lang}/packages`, label: dict.nav.packages },
+    { href: `/${lang}/gallery`, label: dict.nav.gallery },
+    { href: `/${lang}/faq`, label: dict.nav.faq },
     { href: `/${lang}/manage`, label: dict.nav.manage },
   ];
   return (
     <header className="border-b border-line bg-surface">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link href={`/${lang}`} className="font-display text-2xl font-bold tracking-tight">
-          Barber<span className="text-brass">Flow</span>
+          Auto<span className="text-brass">Shine</span>
         </Link>
         <nav aria-label="Main" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {links.map((l) => (
