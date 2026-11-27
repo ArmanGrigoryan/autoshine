@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+// Strict job workflow: BOOKED -> CHECKED_IN -> IN_PROGRESS -> QUALITY_CHECK -> COMPLETED (CANCELLED from BOOKED/CHECKED_IN)
+enum JobStatus {
+  BOOKED
+  CHECKED_IN
+  IN_PROGRESS
+  QUALITY_CHECK
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STAFF)
+  createdAt    DateTime @default(now())
+}
+
+model Package {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  nameEn         String
+  nameNl         String
+  nameFr         String
+  descEn         String
+  descNl         String
+  descFr         String
+  basePriceCents Int
+  durationMin    Int
+  sortOrder      Int       @default(0)
+  active         Boolean   @default(true)
+  bookings       Booking[]
+}
+
+model AddOn {
+  id         String         @id @default(cuid())
+  slug       String         @unique
+  nameEn     String
+  nameNl     String
+  nameFr     String
+  priceCents Int
+  extraMin   Int            @default(0)
+  active     Boolean        @default(true)
+  lines      BookingAddOn[]
+}
+
+// multiplierBp: price multiplier in basis points. 10000 = x1.00, 13500 = x1.35
+model VehicleType {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  nameEn       String
+  nameNl       String
+  nameFr       String
+  multiplierBp Int
+  sortOrder    Int       @default(0)
+  bookings     Booking[]
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  phone     String?
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+}
+
+model Booking {
+  id            String         @id @default(cuid())
+  token         String         @unique
+  packageId     String
+  package       Package        @relation(fields: [packageId], references: [id])
+  vehicleTypeId String
+  vehicleType   VehicleType    @relation(fields: [vehicleTypeId], references: [id])
+  customerId    String
+  customer      Customer       @relation(fields: [customerId], references: [id])
+  vehicleLabel  String? // free text such as "Black SUV" - no registration plates are collected
+  date          DateTime       @db.Date
+  priceCents    Int // server-calculated estimate at booking time
+  durationMin   Int
+  status        JobStatus      @default(BOOKED)
+  notes         String?
+  locale        String         @default("en")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  addOns        BookingAddOn[]
+
+  @@index([date, status])
+}
+
+model BookingAddOn {
+  bookingId  String
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  addOnId    String
+  addOn      AddOn   @relation(fields: [addOnId], references: [id])
+  priceCents Int
+
+  @@id([bookingId, addOnId])
+}
+
+// Single-row shop settings (id = 1).
+model Setting {
+  id             Int    @id
+  dailyCapacity  Int    @default(4)
+  // weekdays the shop is closed, e.g. "0" for Sunday, "0,1" for Sunday + Monday
+  closedWeekdays String @default("0")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
