@@ -27,7 +27,7 @@ export default async function PackagesAdmin({ params }: PageProps<"/[lang]/admin
             <form action={savePackage.bind(null, lang)} className="grid items-end gap-4 sm:grid-cols-[1fr_130px_150px_auto_auto]">
               <input type="hidden" name="id" value={p.id} />
               <div><p className="label">{t.name}</p><p className="py-2">{pick(p, "name", lang)}</p></div>
-              <div><label className="label" htmlFor={`pp-${p.id}`}>{t.price}</label><input id={`pp-${p.id}`} name="priceEur" type="number" min={0} step="0.5" defaultValue={(p.basePriceCents / 100).toFixed(2)} className="field" /></div>
+              <div><label className="label" htmlFor={`pp-${p.id}`}>{t.price}</label><input id={`pp-${p.id}`} name="priceEur" type="number" min={0} step="0.01" defaultValue={(p.basePriceCents / 100).toFixed(2)} className="field" /></div>
               <div><label className="label" htmlFor={`pd-${p.id}`}>{t.duration}</label><input id={`pd-${p.id}`} name="durationMin" type="number" min={15} defaultValue={p.durationMin} className="field" /></div>
               <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" name="active" defaultChecked={p.active} className="size-5" /> {t.active}</label>
               <button className="btn">{t.save}</button>
@@ -43,7 +43,7 @@ export default async function PackagesAdmin({ params }: PageProps<"/[lang]/admin
             <form action={saveAddOn.bind(null, lang)} className="grid items-end gap-4 sm:grid-cols-[1fr_130px_150px_auto_auto]">
               <input type="hidden" name="id" value={a.id} />
               <div><p className="label">{t.name}</p><p className="py-2">{pick(a, "name", lang)}</p></div>
-              <div><label className="label" htmlFor={`ap-${a.id}`}>{t.price}</label><input id={`ap-${a.id}`} name="priceEur" type="number" min={0} step="0.5" defaultValue={(a.priceCents / 100).toFixed(2)} className="field" /></div>
+              <div><label className="label" htmlFor={`ap-${a.id}`}>{t.price}</label><input id={`ap-${a.id}`} name="priceEur" type="number" min={0} step="0.01" defaultValue={(a.priceCents / 100).toFixed(2)} className="field" /></div>
               <div><label className="label" htmlFor={`am-${a.id}`}>{t.extraMin}</label><input id={`am-${a.id}`} name="extraMin" type="number" min={0} defaultValue={a.extraMin} className="field" /></div>
               <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" name="active" defaultChecked={a.active} className="size-5" /> {t.active}</label>
               <button className="btn">{t.save}</button>
